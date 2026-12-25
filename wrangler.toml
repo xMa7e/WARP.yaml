@@ -6,7 +6,7 @@ keep_vars = true
 compatibility_flags = []
 
 [vars]
-ADMIN_RAW_BASE = "https://raw.githubusercontent.com/xMa7e/WARP.yaml/43717d0e3672e2baf92e0994603e950aca6ab99d/admin"
+ADMIN_RAW_BASE = "https://raw.githubusercontent.com/xMa7e/WARP.yaml/1f05de3769aced4e755449737488227f05de0003/admin"
 
 [[kv_namespaces]]
 binding = "KV"
