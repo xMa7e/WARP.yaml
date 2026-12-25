@@ -903,24 +903,16 @@ const CFG = {
             ],
 
             // IPv6 补充端点（复用下方 ports）：仅当订阅请求来源是 IPv6 时追加；非 IPv6 请求完全不使用。
-            ipv6s: ["2606:4700:d0::/48", "2606:4700:d1::/48"],
             ports: [2408, 500, 1701, 4500],
         },
         // 老的共享字段：保持原值不改，旧部署 / 旧 ips.json 与 H3 缺省继续使用。
         MASQUE: {
             ips: ["162.159.198.1", "162.159.198.2", "162.159.199.1", "162.159.199.2"],
-            ipv6s: [
-                "2606:4700:103::1",
-                "2606:4700:103::2",
-                "2606:4700:104::1",
-                "2606:4700:104::2",
-            ],
             ports: [443, 500, 1701, 4500, 4443, 8443, 8095],
         },
         // 新增字段：单独控制 MASQUE over HTTP/2（实测 198/199 两段除 .1 外均可用的区段）。
         MASQUE_H2: {
             ips: ["162.159.198.0/24", "162.159.199.0/24"],
-            ipv6s: ["2606:4700:103::/48", "2606:4700:104::/48"],
             ports: [443, 500, 1701, 4500, 4443, 8443, 8095],
         },
     },
@@ -3568,10 +3560,9 @@ async function handleSub(env, url, ua, includeIpv6 = false) {
             // YAML 订阅：并行取 VPN Gate 落地节点池与在线端点配置。
             // 两者都永不抛错：loadVPNGatePool 失败 / 空结果时落地节点数组为空（「🏠 落地选择」只剩
             // ["🚀 节点选择"]）；resolveEndpoints 失败时回退内置 CFG.endpoints。订阅照常 200。
-            const [vpnGateNodes, endpoints] = await Promise.all([
-                loadVPNGatePool(env),
-                resolveEndpoints(env, ua),
-            ]);
+            // Ifeey: VPN Gate OpenVPN landing nodes removed (volunteer exits, errors/slow)
+            const endpoints = await resolveEndpoints(env, ua);
+            const vpnGateNodes = [];
             body = 生成完整配置(wg, masque, vpnGateNodes, endpoints, includeIpv6);
         }
     } catch {
@@ -3630,7 +3621,7 @@ export default {
             /* ---- 订阅：唯一免鉴权但需要 token ---- */
             if (pathname === "/sub") {
                 if (method !== "GET" && method !== "HEAD") return subNotFound();
-                return await handleSub(env, url, ua, isIpv6Request(request));
+                return await handleSub(env, url, ua, false); // Ifeey: no IPv6 endpoints (error on clients without IPv6)
             }
 
             /* ---- 公开统计：免鉴权、不读 KV（必须排在 /api 前缀鉴权块之前） ---- */
