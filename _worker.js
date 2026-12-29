@@ -1072,7 +1072,7 @@ dns:
     - "+.ntp.org"
     - "time.*.com"
     - "+.stun.*"
-    - "geosite:cn"
+    - "rule-set:cn-domain"
     - "+.weixin.com"
     - "+.wechat.com"
     - "+.qq.com"
@@ -1184,51 +1184,91 @@ rule-providers:
   lan-ip:
     type: http
     behavior: ipcidr
-    format: yaml
+    format: mrs
     interval: 86400
     proxy: DIRECT
-    path: ./ruleset/lan-ip.yaml
-    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/private.yaml"
+    path: ./ruleset/lan-ip.mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/private.mrs"
   private:
     type: http
     behavior: domain
-    format: yaml
+    format: mrs
     interval: 86400
     proxy: DIRECT
-    path: ./ruleset/private.yaml
-    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.yaml"
+    path: ./ruleset/private.mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs"
   ads:
     type: http
     behavior: domain
-    format: yaml
+    format: mrs
     interval: 86400
     proxy: DIRECT
-    path: ./ruleset/ads.yaml
-    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ads-all.yaml"
+    path: ./ruleset/ads.mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ads-all.mrs"
   cn-domain:
     type: http
     behavior: domain
-    format: yaml
+    format: mrs
     interval: 86400
     proxy: DIRECT
-    path: ./ruleset/cn-domain.yaml
-    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.yaml"
+    path: ./ruleset/cn-domain.mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs"
   cn-ip:
     type: http
     behavior: ipcidr
-    format: yaml
+    format: mrs
     interval: 86400
     proxy: DIRECT
-    path: ./ruleset/cn-ip.yaml
-    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.yaml"
+    path: ./ruleset/cn-ip.mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs"
   proxy-domain:
     type: http
     behavior: domain
-    format: yaml
+    format: mrs
     interval: 86400
     proxy: DIRECT
-    path: ./ruleset/proxy-domain.yaml
-    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/geolocation-!cn.yaml"
+    path: ./ruleset/proxy-domain.mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/geolocation-!cn.mrs"
+  apple-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: DIRECT
+    path: ./ruleset/apple-cn.mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple-cn.mrs"
+  google-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: DIRECT
+    path: ./ruleset/google-cn.mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google-cn.mrs"
+  microsoft-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: DIRECT
+    path: ./ruleset/microsoft-cn.mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft@cn.mrs"
+  steam-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: DIRECT
+    path: ./ruleset/steam-cn.mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam@cn.mrs"
+  games-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: DIRECT
+    path: ./ruleset/games-cn.mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-games@cn.mrs"
 
 # ---------------------------------------------------------------------------
 # 9. rules（自上而下首次命中即生效，顺序不可变）
@@ -1284,6 +1324,12 @@ rules:
   - RULE-SET,cn-domain,DIRECT
   # 国内 IP 直连（no-resolve：不触发额外 DNS 解析）
   - RULE-SET,cn-ip,DIRECT,no-resolve
+  # 境外公司国内 CDN 直连
+  - RULE-SET,apple-cn,DIRECT
+  - RULE-SET,google-cn,DIRECT
+  - RULE-SET,microsoft-cn,DIRECT
+  - RULE-SET,steam-cn,DIRECT
+  - RULE-SET,games-cn,DIRECT
   # 境外域名走代理（先经「🏠 落地选择」：默认首项 🚀 节点选择 = 不套落地）
   - RULE-SET,proxy-domain,🏠 落地选择
   # geodata 兜底：国内 IP 仍直连
