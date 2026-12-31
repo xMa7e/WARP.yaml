@@ -1146,7 +1146,7 @@ proxies:
     port: 30004
     uuid: 418048af-a293-4b99-9b0c-98ca3580dd24
     alterId: 0
-    cipher: chacha20-ietf-poly1305
+    cipher: auto
     udp: true
     tls: true
     skip-cert-verify: true
