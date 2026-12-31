@@ -1140,6 +1140,19 @@ sniffer:
 # ---------------------------------------------------------------------------
 proxies:
   __PROXIES__
+  - name: "🇺🇸美国-FProxies-VMess"
+    type: vmess
+    server: 38.11.69.44
+    port: 30004
+    uuid: 418048af-a293-4b99-9b0c-98ca3580dd24
+    alterId: 0
+    cipher: chacha20-ietf-poly1305
+    udp: true
+    tls: true
+    skip-cert-verify: true
+    network: ws
+    ws-opts:
+      path: /path/053526061725
   __VPNGATE_PROXIES__
 
 # ---------------------------------------------------------------------------
@@ -1152,14 +1165,14 @@ proxy-groups:
   # 主选择器：默认跟随「⚡ 自动选择」，也可手选具体节点或 DIRECT
   - name: "🚀 节点选择"
     type: select
-    proxies: ["⚡ 自动选择", __NODE_NAMES__, DIRECT]
+    proxies: ["⚡ 自动选择", __NODE_NAMES__, "🇺🇸美国-FProxies-VMess", DIRECT]
   # 延迟自动测速：全部节点里挑当前最快的
   - name: "⚡ 自动选择"
     type: url-test
     url: "https://www.gstatic.com/generate_204"
     interval: 150
     tolerance: 50
-    proxies: [__NODE_NAMES__]
+    proxies: [__NODE_NAMES__, "🇺🇸美国-FProxies-VMess"]
   # 住宅落地出口：默认首项「🚀 节点选择」= 不追加落地（沿用 🚀 节点选择 的结果，保持原行为）；
   # 选中任一落地节点即链式：🚀 节点选择（WARP 载体，见节点块的 dialer-proxy）→ VPN Gate OpenVPN 出口
   # 注意：mihomo 的 openvpn 出站只支持 TCP，VPN Gate 侧也只发 IPv4（节点块里 udp: true 仅为内核 outbound 宣告）
